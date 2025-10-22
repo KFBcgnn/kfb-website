@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="de" dir="ltr" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop - KFB</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg: #ffffff;
+            --text: #0b0b0b;
+            --muted: #6b6b6b;
+            --accent: #111;
+            --card: #fbfbfb;
+            --glass: rgba(0,0,0,0.04);
+            --shadow: 0 2px 20px rgba(0,0,0,0.08);
+            --radius: 12px;
+            --space: 1.5rem;
+            --max-width: 1200px;
+            --primary: #8B4513;
+            --secondary: #D2691E;
+            --text-secondary: #6b6b6b;
+        }
+
+        [data-theme="dark"] {
+            --bg: #0a0a0a;
+            --text: #f5f5f5;
+            --muted: #a0a0a0;
+            --accent: #e0e0e0;
+            --card: #1a1a1a;
+            --glass: rgba(255,255,255,0.04);
+            --shadow: 0 2px 20px rgba(0,0,0,0.3);
+            --primary: #CD853F;
+            --secondary: #DEB887;
+            --text-secondary: #a0a0a0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            font-size: 16px;
+            direction: ltr;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .container {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        header {
+            background: var(--card);
+            padding: 1.5rem 2rem;
+            box-shadow: var(--shadow);
+            margin-bottom: 2rem;
+            border-radius: 12px;
+            border: 1px solid var(--glass);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo-link {
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            transition: transform 0.3s ease;
+        }
+
+        .logo-link:hover {
+            transform: scale(1.05);
+        }
+
+        .logo {
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .logo svg {
+            width: 100%;
+            height: 100%;
+            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.2));
+            transition: all 0.3s ease;
+        }
+
+        .logo-link:hover svg {
+            filter: drop-shadow(0 6px 12px rgba(139,69,19,0.4));
+            transform: scale(1.05);
+        }
+
+        .logo-text {
+            fill: var(--primary);
+            font-weight: 700;
+            font-family: 'Georgia', serif;
+            transition: fill 0.3s ease;
+        }
+
+        .logo-bean {
+            transition: all 0.3s ease;
+        }
+
+        .logo-link:hover .logo-bean {
+            transform: translateY(-2px);
+        }
+
+        .steam-line {
+            opacity: 0.6;
+            animation: steam 2s ease-in-out infinite;
+        }
+
+        .steam-line:nth-child(2) {
+            animation-delay: 0.3s;
+        }
+
+        .steam-line:nth-child(3) {
+            animation-delay: 0.6s;
+        }
+
+        @keyframes steam {
+            0%, 100% { 
+                opacity: 0.3;
+                transform: translateY(0px);
+            }
+            50% { 
+                opacity: 0.7;
+                transform: translateY(-3px);
+            }
+        }
+
+        h1 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .btn {
+            background: var(--card);
+            border: 1px solid var(--glass);
+            padding: 0.75rem 1.5rem;
+            border-radius: var(--radius);
+            color: var(--text);
+            text-decoration: none;
+            font-family: inherit;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .btn-primary:hover {
+            background: var(--secondary);
+            border-color: var(--secondary);
+        }
+
+        .language-switcher {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            display: flex;
+            gap: 0.5rem;
+            z-index: 1000;
+        }
+
+        .lang-btn {
+            padding: 0.5rem 1rem;
+            background: var(--card);
+            border: 1px solid var(--glass);
+            border-radius: var(--radius);
+            text-decoration: none;
+            color: var(--text);
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow);
+        }
+
+        .lang-btn:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .lang-btn.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .theme-toggle {
+            background: var(--card);
+            border: 1px solid var(--glass);
+            padding: 0.75rem;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .theme-toggle:hover {
+            background: var(--primary);
+            transform: rotate(20deg);
+        }
+
+        .shop-intro {
+            background: var(--card);
+            padding: 2rem;
+            border-radius: var(--radius);
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--glass);
+            text-align: center;
+        }
+
+        .badge {
+            background: var(--primary);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+
+        h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .shop-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .product-card {
+            background: var(--card);
+            border: 1px solid var(--glass);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow);
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 150px;
+            background: var(--glass);
+            border-radius: var(--radius);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.5rem;
+            color: var(--primary);
+        }
+
+        .product-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+
+        .product-price {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--secondary);
+            margin-bottom: 1rem;
+        }
+
+        .product-description {
+            font-size: 0.9rem;
+            color: var(--muted);
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+            min-height: 60px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 3rem 0 2rem;
+            margin-top: 4rem;
+            border-top: 1px solid var(--glass);
+            color: var(--muted);
+        }
+
+        .scroll-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px);
+        }
+
+        .scroll-to-top.show {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .scroll-to-top:hover {
+            background: var(--primary);
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+
+            h1 {
+                font-size: 1.4rem;
+            }
+
+            h2 {
+                font-size: 1.6rem;
+            }
+
+            .shop-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .header-content {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .logo {
+                width: 50px;
+                height: 50px;
+            }
+
+            .scroll-to-top {
+                bottom: 20px;
+                right: 20px;
+                width: 45px;
+                height: 45px;
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="language-switcher">
+        <a href="shop.html" class="lang-btn">العربية</a>
+        <a href="shop-en.html" class="lang-btn">English</a>
+        <a href="shop-de.html" class="lang-btn active">Deutsch</a>
+    </div>
+
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <a href="index-de.html" class="logo-link">
+                    <div class="logo">
+                        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                            <g class="logo-bean">
+                                <ellipse cx="50" cy="55" rx="16" ry="24" fill="url(#beanGradient)"/>
+                                <path d="M 50 31 Q 45 42 50 55 Q 55 68 50 79" stroke="#3d2817" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                                <ellipse cx="42" cy="42" rx="4" ry="8" fill="rgba(255,255,255,0.2)" transform="rotate(-15 42 42)"/>
+                            </g>
+                            <g class="steam">
+                                <path class="steam-line" d="M 42 30 Q 40 25 42 20" stroke="#8B4513" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.6"/>
+                                <path class="steam-line" d="M 50 28 Q 50 23 50 18" stroke="#8B4513" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.6"/>
+                                <path class="steam-line" d="M 58 30 Q 60 25 58 20" stroke="#8B4513" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.6"/>
+                            </g>
+                            <text x="50" y="92" text-anchor="middle" class="logo-text" font-size="18" font-weight="bold">KFB</text>
+                            <defs>
+                                <linearGradient id="beanGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#d4924a;stop-opacity:1" />
+                                    <stop offset="50%" style="stop-color:#8B4513;stop-opacity:1" />
+                                    <stop offset="100%" style="stop-color:#5d3a1a;stop-opacity:1" />
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+                    <h1>Spezialitätenkaffee-Shop</h1>
+                </a>
+                <div class="header-actions">
+                    <a href="index-de.html" class="btn">← Zurück zur Hauptseite</a>
+                    <a href="cart-de.html" class="btn" style="background: var(--accent); color: white; text-decoration: none; position: relative;">
+                        🛒 Warenkorb <span id="cart-badge" style="position: absolute; top: -8px; left: -8px; background: #ef4444; color: white; border-radius: 50%; width: 20px; height: 20px; font-size: 0.75rem; display: none; align-items: center; justify-content: center;">0</span>
+                    </a>
+                    <button class="theme-toggle" onclick="toggleTheme()" title="Theme umschalten">🌓</button>
+                </div>
+            </div>
+        </header>
+
+        <div class="shop-intro">
+            <div class="badge">Spezialitätenkaffee-Shop</div>
+            <h2>Unsere Auswahl</h2>
+            <p>Entdecken Sie unsere handverlesene Kollektion der feinsten Spezialitätenkaffees aus der ganzen Welt. Wir bieten nur die besten Bohnen, frisch geröstet und sorgfältig verpackt.</p>
+        </div>
+
+        <div class="shop-grid">
+            <div class="product-card">
+                <div class="product-image">☕</div>
+                <h3 class="product-title">🇪🇹 Äthiopischer Arabica</h3>
+                <p class="product-price">12 €</p>
+                <p class="product-description">Hochwertige äthiopische Bohnen mit Zitrusfrucht- und Blütenaromen</p>
+                <button class="btn btn-primary" onclick="addToCart('🇪🇹 Äthiopischer Arabica', 12)">In den Warenkorb</button>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">🌰</div>
+                <h3 class="product-title">🇨🇴 Kolumbianischer Supremo</h3>
+                <p class="product-price">14 €</p>
+                <p class="product-description">Premium kolumbianischer Kaffee mit dunklen Schokoladen- und nussigen Aromen</p>
+                <button class="btn btn-primary" onclick="addToCart('🇨🇴 Kolumbianischer Supremo', 14)">In den Warenkorb</button>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">🍒</div>
+                <h3 class="product-title">🇾🇪 Jemenitischer Mokka</h3>
+                <p class="product-price">18 €</p>
+                <p class="product-description">Authentischer jemenitischer Kaffee mit warmen Gewürzaromen und ausgewogener Bitterkeit</p>
+                <button class="btn btn-primary" onclick="addToCart('🇾🇪 Jemenitischer Mokka', 18)">In den Warenkorb</button>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">⚗️</div>
+                <h3 class="product-title">V60 Brüh-Set</h3>
+                <p class="product-price">32 €</p>
+                <p class="product-description">Komplettes japanisches Brüh-Set mit Filter und Tropfer</p>
+                <button class="btn btn-primary" onclick="addToCart('V60 Brüh-Set', 32)">In den Warenkorb</button>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">🔥</div>
+                <h3 class="product-title">Handkaffeemühle</h3>
+                <p class="product-price">23 €</p>
+                <p class="product-description">Hochwertige Handmühle für das Kaffeemahlen zu Hause</p>
+                <button class="btn btn-primary" onclick="addToCart('Handkaffeemühle', 23)">In den Warenkorb</button>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">☕</div>
+                <h3 class="product-title">Keramik-Kaffeetasse</h3>
+                <p class="product-price">9 €</p>
+                <p class="product-description">Elegante Keramiktasse speziell für Kaffee entworfen</p>
+                <button class="btn btn-primary" onclick="addToCart('Keramik-Kaffeetasse', 9)">In den Warenkorb</button>
+            </div>
+        </div>
+
+        <footer>
+            <p style="font-size: 1.2rem; font-weight: 500; margin-bottom: 0.5rem;">حكاية، صناعة، وإتقان</p>
+            <p>&copy; 2024 KFB - Alle Rechte vorbehalten</p>
+        </footer>
+    </div>
+
+    <button class="scroll-to-top" onclick="scrollToTop()" title="Nach oben scrollen">
+        ↑
+    </button>
+
+    <script>
+        // Cart functionality
+        function addToCart(name, price) {
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const existingItem = cart.find(item => item.name === name);
+            if (existingItem) {
+                existingItem.quantity++;
+            } else {
+                cart.push({ name, price, quantity: 1 });
+            }
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartBadge();
+            alert('Zum Warenkorb hinzugefügt! ✓');
+        }
+
+        function updateCartBadge() {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const badge = document.getElementById('cart-badge');
+            const itemCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+            if (itemCount > 0) {
+                badge.textContent = itemCount;
+                badge.style.display = 'flex';
+            } else {
+                badge.style.display = 'none';
+            }
+        }
+
+        // Theme toggle
+        function toggleTheme() {
+            const html = document.documentElement;
+            const currentTheme = html.getAttribute('data-theme');
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+            html.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+        }
+
+        // Load theme
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+
+        // Scroll to top
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+
+        const scrollButton = document.querySelector('.scroll-to-top');
+        window.addEventListener('scroll', function() {
+            if (window.pageYOffset > 300) {
+                scrollButton.classList.add('show');
+            } else {
+                scrollButton.classList.remove('show');
+            }
+        });
+
+        // Update cart badge on load
+        updateCartBadge();
+    </script>
+</body>
+</html>
+

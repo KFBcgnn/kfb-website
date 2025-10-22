@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KFB - دليل القهوة الشامل</title>
+    <meta name="description" content="دليل شامل عن القهوة - التاريخ، الزراعة، التحميص، طرق التحضير، والمزيد">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg: #ffffff;
+            --text: #0b0b0b;
+            --muted: #6b6b6b;
+            --accent: #111;
+            --card: #fbfbfb;
+            --glass: rgba(0,0,0,0.04);
+            --shadow: 0 2px 20px rgba(0,0,0,0.08);
+            --radius: 12px;
+            --space: 1.5rem;
+            --max-width: 1200px;
+            --primary: #8B4513;
+            --secondary: #D2691E;
+        }
+
+        [data-theme="dark"] {
+            --bg: #0a0a0a;
+            --text: #f5f5f5;
+            --muted: #a0a0a0;
+            --accent: #e0e0e0;
+            --card: #1a1a1a;
+            --glass: rgba(255,255,255,0.04);
+            --shadow: 0 2px 20px rgba(0,0,0,0.3);
+            --primary: #CD853F;
+            --secondary: #DEB887;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            font-size: 16px;
+            direction: rtl;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .wrap {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: var(--space);
+            min-height: 100vh;
+        }
+
+        main {
+            min-width: 0;
+        }
+
+        header {
+            margin-bottom: 3rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid var(--glass);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .logo-link {
+            text-decoration: none;
+            display: block;
+            transition: transform 0.3s ease, filter 0.3s ease;
+        }
+
+        .logo-link:hover {
+            transform: scale(1.05);
+        }
+
+        .logo {
+            width: 80px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .logo svg {
+            filter: drop-shadow(0 4px 8px rgba(139,69,19,0.3));
+            transition: all 0.3s ease;
+        }
+
+        .logo-link:hover svg {
+            filter: drop-shadow(0 6px 12px rgba(139,69,19,0.4));
+            transform: scale(1.05);
+        }
+
+        .logo-text {
+            fill: var(--primary);
+            font-weight: 700;
+            font-family: 'Georgia', serif;
+            transition: fill 0.3s ease;
+        }
+
+        .logo-bean {
+            transition: all 0.3s ease;
+        }
+
+        .logo-link:hover .logo-bean {
+            transform: translateY(-2px);
+        }
+
+        .steam-line {
+            opacity: 0.6;
+            animation: steam 2s ease-in-out infinite;
+        }
+
+        .steam-line:nth-child(2) {
+            animation-delay: 0.3s;
+        }
+
+        .steam-line:nth-child(3) {
+            animation-delay: 0.6s;
+        }
+
+        @keyframes steam {
+            0%, 100% { 
+                opacity: 0.3;
+                transform: translateY(0) scale(1);
+            }
+            50% { 
+                opacity: 0.7;
+                transform: translateY(-3px) scale(1.05);
+            }
+        }
+
+        .coffee-bean {
+            width: 35px;
+            height: 25px;
+            background: linear-gradient(145deg, #cd7f32, #b87333, #cd7f32);
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            position: relative;
+            box-shadow: 
+                0 6px 12px rgba(0,0,0,0.4),
+                inset 0 2px 4px rgba(255,255,255,0.3),
+                inset 0 -2px 4px rgba(0,0,0,0.3);
+        }
+
+        .coffee-bean::before {
+            content: '';
+            position: absolute;
+            top: 4px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 17px;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.4), rgba(0,0,0,0.7));
+            border-radius: 2px;
+            box-shadow: inset 0 1px 2px rgba(0,0,0,0.5);
+        }
+
+        .coffee-bean::after {
+            content: '';
+            position: absolute;
+            top: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 5px;
+            height: 15px;
+            background: linear-gradient(145deg, #cd7f32, #b87333);
+            border-radius: 50%;
+            box-shadow: 
+                0 3px 6px rgba(0,0,0,0.4),
+                inset 0 1px 2px rgba(255,255,255,0.4);
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .tagline {
+            color: var(--muted);
+            font-size: 0.95rem;
+            margin-top: 0.5rem;
+        }
+
+        nav {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            background: var(--card);
+            border: 1px solid var(--glass);
+            border-radius: var(--radius);
+            font-family: 'Cairo', sans-serif;
+            font-weight: 500;
+            font-size: 0.95rem;
+            color: var(--text);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn:hover {
+            background: var(--accent);
+            color: var(--bg);
+            transform: translateY(-2px);
+        }
+
+        .card {
+            background: var(--card);
+            border-radius: var(--radius);
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow);
+        }
+
+        .card h2 {
+            font-size: 2rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: var(--text);
+        }
+
+        .card h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            color: var(--text);
+        }
+
+        .card h4 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-top: 1.5rem;
+            margin-bottom: 0.75rem;
+            color: var(--text);
+        }
+
+        .card p {
+            color: var(--muted);
+            margin-bottom: 1rem;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background: var(--glass);
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .chips {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+            margin: 1.5rem 0;
+        }
+
+        .chip {
+            padding: 0.5rem 1rem;
+            background: var(--glass);
+            border-radius: 50px;
+            font-size: 0.9rem;
+            color: var(--text);
+        }
+
+        .recipe {
+            background: var(--bg);
+            padding: 1.5rem;
+            border-radius: var(--radius);
+            margin: 1rem 0;
+            border: 1px solid var(--glass);
+        }
+
+        .recipe h4 {
+            margin-top: 0;
+        }
+
+        .recipe-steps {
+            list-style: none;
+            counter-reset: step;
+            padding: 0;
+        }
+
+        .recipe-steps li {
+            counter-increment: step;
+            margin: 0.75rem 0;
+            padding-right: 2rem;
+            position: relative;
+            color: var(--muted);
+        }
+
+        .recipe-steps li::before {
+            content: counter(step);
+            position: absolute;
+            right: 0;
+            width: 24px;
+            height: 24px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .theme-toggle {
+            background: var(--card);
+            border: 1px solid var(--glass);
+            border-radius: 50px;
+            padding: 0.5rem 1rem;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: all 0.2s;
+        }
+
+        .theme-toggle:hover {
+            transform: scale(1.1);
+        }
+
+        .scroll-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px);
+        }
+
+        .scroll-to-top.show {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .scroll-to-top:hover {
+            background: var(--primary);
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+
+        .lang-switcher {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .lang-btn {
+            padding: 0.5rem 1rem;
+            background: var(--card);
+            border: 1px solid var(--glass);
+            border-radius: var(--radius);
+            font-family: 'Cairo', sans-serif;
+            font-weight: 500;
+            font-size: 0.9rem;
+            color: var(--text);
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+        }
+
+        .lang-btn:hover {
+            background: var(--accent);
+            color: var(--bg);
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+            padding: 0.75rem 1.5rem;
+            background: var(--primary);
+            color: white;
+            text-decoration: none;
+            border-radius: var(--radius);
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .back-btn:hover {
+            background: var(--secondary);
+            transform: translateY(-2px);
+        }
+
+        footer {
+            margin-top: 4rem;
+            padding: 2rem 0;
+            border-top: 1px solid var(--glass);
+            text-align: center;
+            color: var(--muted);
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+
+            .card {
+                padding: 1.5rem;
+            }
+
+            .card h2 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="wrap">
+        <main>
+            <header>
+                <div class="lang-switcher">
+                    <a href="coffee-info.html" class="lang-btn">العربية</a>
+                    <a href="coffee-info-en.html" class="lang-btn">English</a>
+                    <a href="coffee-info-de.html" class="lang-btn">Deutsch</a>
+                    <button class="theme-toggle" onclick="toggleTheme()" aria-label="تبديل الوضع الداكن">🌙</button>
+                </div>
+
+                <button class="scroll-to-top" onclick="scrollToTop()" title="العودة للأعلى">
+                    ↑
+                </button>
+
+                <a href="index.html" class="back-btn">← العودة إلى الصفحة الرئيسية</a>
+
+                <div class="brand">
+                    <a href="index.html" class="logo-link">
+                        <div class="logo">
+                            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Coffee Bean -->
+                            <g class="logo-bean">
+                                <ellipse cx="50" cy="55" rx="16" ry="24" fill="url(#beanGradient)"/>
+                                <!-- Characteristic Arabica S-curve -->
+                                <path d="M 50 31 Q 45 42 50 55 Q 55 68 50 79" stroke="#3d2817" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                                <!-- Highlight -->
+                                <ellipse cx="42" cy="42" rx="4" ry="8" fill="rgba(255,255,255,0.2)" transform="rotate(-15 42 42)"/>
+                            </g>
+                            
+                            <!-- Steam -->
+                            <g class="steam">
+                                <path class="steam-line" d="M 42 30 Q 40 25 42 20" stroke="#8B4513" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.6"/>
+                                <path class="steam-line" d="M 50 28 Q 50 23 50 18" stroke="#8B4513" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.6"/>
+                                <path class="steam-line" d="M 58 30 Q 60 25 58 20" stroke="#8B4513" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.6"/>
+                            </g>
+                            
+                            <!-- KFB Text -->
+                            <text x="50" y="92" text-anchor="middle" class="logo-text" font-size="18" font-weight="bold">KFB</text>
+                            
+                            <!-- Gradients -->
+                            <defs>
+                                <linearGradient id="beanGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#d4924a;stop-opacity:1" />
+                                    <stop offset="50%" style="stop-color:#8B4513;stop-opacity:1" />
+                                    <stop offset="100%" style="stop-color:#5d3a1a;stop-opacity:1" />
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                        </div>
+                    </a>
+                    <div>
+                        <h1>دليل القهوة الشامل</h1>
+                        <p class="tagline">كل ما تحتاج معرفته عن عالم القهوة</p>
+                    </div>
+                </div>
+            </header>
+
+            <section class="card">
+                <h2>تاريخ القهوة</h2>
+                <p>يعود تاريخ القهوة إلى القرن الخامس عشر وربما إلى وقت أسبق، حسب عدد من التقارير والأساطير المتعلقة بأصلها. يُعتقد أن الموطن الأصلي لشجرة البن هو إثيوبيا، حيث وُجدت أولى الأدلة على استخدامها.</p>
+                
+                <p>انتقلت القهوة إلى اليمن، ومنها إلى البلاط العثماني على يد الوالي سليمان باشا، ثم إلى بلاد فارس والهند والشرق الأوسط وشمال إفريقيا والبلقان، وبعدها إلى إيطاليا وأوروبا، وأخيرًا إلى أمريكا الجنوبية.</p>
+
+                <h3>اكتشاف القهوة</h3>
+                <p>تقول الأساطير إن رعاة الماعز الإثيوبيين لاحظوا أن الماعز تصبح أكثر نشاطًا بعد أكلها لتوت أحمر من شجيرات البن. وعندما جرب أحد الرهبان التوت، شعر بالنشاط، فقام بتحميصه فصدرت منه رائحة عطرة، ثم طحنه وخلطه بالماء الساخن — وكانت تلك أول فنجان قهوة في التاريخ.</p>
+
+                <h3>أصل التسمية</h3>
+                <p>كلمة "coffee" دخلت الإنجليزية عام 1582 من الكلمة الهولندية "koffie"، المأخوذة من التركية العثمانية "kahve"، والمشتقة بدورها من الكلمة العربية "قَهْوَة"، التي كانت تعني في الأصل "النبيذ" أو "ما يزيل الجوع".</p>
+
+                <h3>الانتشار العالمي</h3>
+                <p>من اليمن، انتشرت القهوة إلى مكة والمدينة، ثم إلى القاهرة واسطنبول، وأخيراً إلى أوروبا وأمريكا. أصبحت القهوة جزءاً لا يتجزأ من الثقافة العربية والإسلامية، ورمزاً للضيافة والكرم.</p>
+            </section>
+
+            <section class="card">
+                <h2>🌱 زراعة القهوة</h2>
+                
+                <h3>الظروف الملائمة</h3>
+                <div class="recipe">
+                    <h4>الضوء</h4>
+                    <p>لا تفضل أشعة الشمس المباشرة القوية</p>
+                </div>
+                
+                <div class="recipe">
+                    <h4>الماء</h4>
+                    <p>تحتاج إلى وفرة من المياه والرطوبة العالية</p>
+                </div>
+                
+                <div class="recipe">
+                    <h4>التربة</h4>
+                    <p>تفضل التربة الغنية جيدة التصريف</p>
+                </div>
+                
+                <div class="recipe">
+                    <h4>الأسمدة</h4>
+                    <p>تُضاف أسمدة خفيفة أثناء النمو، ومرة في الشتاء</p>
+                </div>
+
+                <h3>طريقة الزراعة</h3>
+                <p>تُزرع البذور في مشاتل مظللة، ثم تُنقل الشتلات بعد ترسيخ الجذور إلى الحقول. تحتاج من 3 إلى 4 سنوات لتبدأ بالإنتاج.</p>
+
+                <h3>☕ حزام القهوة</h3>
+                <p>هو المنطقة الواقعة بين مداري السرطان والجدي (23.5° شمالاً وجنوباً) حيث تُزرع القهوة، ويمتد عبر أكثر من 70 دولة.</p>
+                
+                <h4>أكبر المنتجين عالميًا:</h4>
+                <div class="chips">
+                    <span class="chip">🇧🇷 البرازيل</span>
+                    <span class="chip">🇻🇳 فيتنام</span>
+                    <span class="chip">🇮🇩 إندونيسيا</span>
+                    <span class="chip">🇨🇴 كولومبيا</span>
+                    <span class="chip">🇪🇹 إثيوبيا</span>
+                    <span class="chip">🇵🇪 بيرو</span>
+                    <span class="chip">🇮🇳 الهند</span>
+                    <span class="chip">🇭🇳 هندوراس</span>
+                    <span class="chip">🇲🇽 المكسيك</span>
+                    <span class="chip">🇬🇹 غواتيمالا</span>
+                </div>
+
+                <h3>🌳 شجرة القهوة</h3>
+                <p>القهوة دائمة الخضرة، وتشبه شجرة الكرز، وتُنتج نحو 1 إلى 2 رطل سنويًا من الحبوب.</p>
+                
+                <h4>أهم نوعين:</h4>
+                <div class="recipe">
+                    <h4>أرابيكا (Arabica)</h4>
+                    <p>نكهة ناعمة، حموضة معتدلة، تحتوي على كافيين أقل</p>
+                </div>
+                
+                <div class="recipe">
+                    <h4>روبوستا (Robusta)</h4>
+                    <p>نكهة قوية ومرّة، غنية بالكافيين، تنمو في مناطق منخفضة</p>
+                </div>
+
+                <h3>🌾 طرق قطف الحبوب</h3>
+                <div class="recipe">
+                    <h4>القطف اليدوي</h4>
+                    <p>اختيار الثمار الناضجة فقط (جودة عالية)</p>
+                </div>
+                
+                <div class="recipe">
+                    <h4>القطف الآلي</h4>
+                    <p>أسرع لكنه يخلط الناضج بغير الناضج (جودة أقل)</p>
+                </div>
+            </section>
+
+            <section class="card">
+                <h2>⚙️ معالجة القهوة</h2>
+                <p>بعد القطف، تُزال الطبقات الخارجية وتُجهّز الحبوب للتحميص.</p>
+                
+                <h3>أهم طرق المعالجة:</h3>
+
+                <div class="recipe">
+                    <h4>المجففة (Natural)</h4>
+                    <p>تجفيف الثمار كاملة، نكهة حلوة وقوام ثقيل</p>
+                </div>
+
+                <div class="recipe">
+                    <h4>المغسولة (Washed)</h4>
+                    <p>إزالة اللب بالماء، نكهة نظيفة وحموضة عالية</p>
+                </div>
+
+                <div class="recipe">
+                    <h4>العسلية (Honey)</h4>
+                    <p>تجفيف جزئي مع الإبقاء على بعض اللب، طعم متوازن</p>
+                </div>
+            </section>
+
+            <section class="card">
+                <h2>🔥 تحميص القهوة</h2>
+                <p>التحميص يغيّر التركيب الكيميائي للحبوب ويؤثر في النكهة والرائحة:</p>
+
+                <div class="recipe">
+                    <h4>الخفيف</h4>
+                    <p>لون فاتح، طعم فاكهي حمضي</p>
+                </div>
+
+                <div class="recipe">
+                    <h4>المتوسط</h4>
+                    <p>متوازن بين الحلاوة والحموضة</p>
+                </div>
+
+                <div class="recipe">
+                    <h4>الداكن</h4>
+                    <p>لون غامق، نكهة قوية ومرّة</p>
+                </div>
+            </section>
+
+            <section class="card">
+                <h2>🧠 طرق التحضير اليدوي</h2>
+                <p>التحضير اليدوي للقهوة هو فن يتطلب الصبر والممارسة. كل طريقة تعطي نكهة مختلفة ومميزة.</p>
+
+                <div class="recipe">
+                    <h4>V60</h4>
+                    <p>قهوة معتدلة ومتوازنة</p>
+                    <p><strong>النسبة:</strong> 1:16 (30 جرام قهوة : 480 مل ماء) | <strong>درجة الحرارة:</strong> 90-94°م | <strong>الوقت:</strong> 3-4 دقائق</p>
+                    <ol class="recipe-steps">
+                        <li>ضع الفلتر في V60 واغسله بالماء الساخن</li>
+                        <li>أضف القهوة المطحونة واهزها لتسويتها</li>
+                        <li>ابدأ بالصب البطيء من المنتصف للخارج</li>
+                        <li>انتظر 30 ثانية للـ bloom</li>
+                        <li>استمر بالصب بحركة دائرية</li>
+                        <li>احتفظ بسرعة ثابتة حتى النهاية</li>
+                    </ol>
+                </div>
+
+                <div class="recipe">
+                    <h4>Chemex</h4>
+                    <p>قوام أخف، نكهة نظيفة</p>
+                    <p><strong>النسبة:</strong> 1:15 (40 جرام قهوة : 600 مل ماء) | <strong>درجة الحرارة:</strong> 88-92°م | <strong>الوقت:</strong> 4-5 دقائق</p>
+                    <ol class="recipe-steps">
+                        <li>ضع الفلتر السميك في الكيمكس</li>
+                        <li>اغسل الفلتر بالماء الساخن</li>
+                        <li>أضف القهوة المطحونة</li>
+                        <li>ابدأ بالصب البطيء من المنتصف</li>
+                        <li>انتظر للـ bloom ثم استمر بالصب</li>
+                        <li>استخدم حركة دائرية منتظمة</li>
+                    </ol>
+                </div>
+
+                <div class="recipe">
+                    <h4>Siphon</h4>
+                    <p>قهوة ساخنة جدًا بطريقة علمية</p>
+                    <p><strong>النسبة:</strong> 1:15 (30 جرام قهوة : 450 مل ماء) | <strong>درجة الحرارة:</strong> 92-96°م | <strong>الوقت:</strong> 2-3 دقائق</p>
+                    <ol class="recipe-steps">
+                        <li>ضع الماء في القسم السفلي وسخنه حتى 92°م</li>
+                        <li>أضف القهوة المطحونة في القسم العلوي</li>
+                        <li>ضع القسم العلوي في السفلي وانتظر صعود الماء</li>
+                        <li>حرك القهوة برفق لمدة 30 ثانية</li>
+                        <li>اتركها تنتقع لمدة دقيقة واحدة</li>
+                        <li>أطفئ النار وانتظر هبوط القهوة</li>
+                    </ol>
+                </div>
+
+                <div class="recipe">
+                    <h4>Aeropress</h4>
+                    <p>ضغط يدوي، قهوة قوية وواضحة النكهة</p>
+                    <p><strong>النسبة:</strong> 1:12 (17 جرام قهوة : 200 مل ماء) | <strong>درجة الحرارة:</strong> 80-85°م | <strong>الوقت:</strong> 1-2 دقيقة</p>
+                    <ol class="recipe-steps">
+                        <li>أضف القهوة المطحونة الناعمة</li>
+                        <li>صب الماء الساخن</li>
+                        <li>قلب لمدة 10 ثوانٍ</li>
+                        <li>اضغط ببطء وثبات لمدة 30 ثانية</li>
+                    </ol>
+                </div>
+
+                <div class="recipe">
+                    <h4>French Press</h4>
+                    <p>قوام ثقيل مع رواسب خفيفة</p>
+                    <p><strong>النسبة:</strong> 1:15 (30 جرام قهوة : 450 مل ماء) | <strong>درجة الحرارة:</strong> 92-96°م | <strong>الوقت:</strong> 4 دقائق</p>
+                    <ol class="recipe-steps">
+                        <li>استخدم قهوة مطحونة خشنة</li>
+                        <li>أضف الماء الساخن واغمر القهوة</li>
+                        <li>انتظر 4 دقائق قبل الضغط</li>
+                        <li>اضغط ببطء وبثبات</li>
+                    </ol>
+                </div>
+
+                <div class="recipe">
+                    <h4>Espresso</h4>
+                    <p>مركز قوي بطبقة "كريما" على السطح</p>
+                    <p><strong>النسبة:</strong> 1:2 (18 جرام قهوة : 36 مل ماء) | <strong>درجة الحرارة:</strong> 90-96°م | <strong>الوقت:</strong> 25-30 ثانية</p>
+                    <ol class="recipe-steps">
+                        <li>استخدم قهوة مطحونة ناعمة جدًا</li>
+                        <li>اضغط القهوة بقوة 30 رطل</li>
+                        <li>استخلص لمدة 25-30 ثانية</li>
+                        <li>احصل على طبقة كريما ذهبية</li>
+                    </ol>
+                </div>
+            </section>
+
+            <section class="card">
+                <h2>🌍 فصائل القهوة</h2>
+                <p>من أشهر الفصائل المزروعة:</p>
+
+                <div class="recipe">
+                    <h4>Typica</h4>
+                    <p>من أقدم الفصائل، نكهة حلوة ونظيفة</p>
+                </div>
+
+                <div class="recipe">
+                    <h4>Bourbon</h4>
+                    <p>حلاوة معقدة وحموضة متوازنة</p>
+                </div>
+
+                <div class="recipe">
+                    <h4>Geisha</h4>
+                    <p>نكهات زهرية وفاكهية مميزة، من أغلى الأنواع</p>
+                </div>
+
+                <div class="recipe">
+                    <h4>Caturra</h4>
+                    <p>طفرة من Bourbon، حموضة عالية</p>
+                </div>
+
+                <div class="recipe">
+                    <h4>Sidamo</h4>
+                    <p>من إثيوبيا، نكهات توت وحمضيات</p>
+                </div>
+
+                <div class="recipe">
+                    <h4>Yirgacheffe</h4>
+                    <p>من إثيوبيا، نكهات زهرية وليمون واضحة</p>
+                </div>
+
+                <p style="margin-top: 1.5rem;">تختلف هذه الفصائل في الطول، لون الثمار، الحموضة، والإيحاءات.</p>
+            </section>
+
+            <section class="card">
+                <h2>🫘 تخزين القهوة</h2>
+                <p>لضمان الحصول على أفضل نكهة من قهوتك، اتبع هذه النصائح المهمة:</p>
+
+                <div class="recipe">
+                    <h4>مدة الصلاحية</h4>
+                    <ul class="recipe-steps">
+                        <li>القهوة الكاملة تبقى طازجة أسبوعًا تقريبًا</li>
+                        <li>القهوة المطحونة تفقد النكهة خلال 24 ساعة</li>
+                    </ul>
+                </div>
+
+                <div class="recipe">
+                    <h4>التخزين الصحيح</h4>
+                    <ul class="recipe-steps">
+                        <li>يجب تجنب الأكسجين والرطوبة والضوء والحرارة</li>
+                        <li>احفظ القهوة في وعاء محكم الإغلاق</li>
+                        <li>ابتعد عن الضوء والرطوبة</li>
+                        <li>تجنب التخزين في الثلاجة</li>
+                    </ul>
+                </div>
+
+                <div class="recipe">
+                    <h4>الطحن</h4>
+                    <ul class="recipe-steps">
+                        <li>اطحن القهوة مباشرة قبل الاستخدام</li>
+                        <li>استخدم طاحونة جيدة الجودة</li>
+                        <li>اضبط درجة الطحن حسب طريقة التحضير</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="specialty-coffee">
+                <h2>🌟 القهوة المختصة (Specialty Coffee)</h2>
+                <p>ظهر المصطلح عام 1974. القهوة المختصة هي التي تُزرع في ظروف مثالية وتُعالج بعناية، وتُقيّم بـ +80 نقطة من قبل جمعيات مثل SCA.</p>
+                <p>تتميز بالشفافية في المصدر، والعناية بالحصاد والتحميص، وخلوها من العيوب.</p>
+
+                <div class="recipe">
+                    <h4>الفرق بينها وبين القهوة التجارية</h4>
+                    <table style="width: 100%; border-collapse: collapse; margin-top: 1rem;">
+                        <thead>
+                            <tr style="background: var(--accent); color: white;">
+                                <th style="padding: 0.8rem; text-align: right; border: 1px solid var(--border);">المعيار</th>
+                                <th style="padding: 0.8rem; text-align: right; border: 1px solid var(--border);">القهوة المختصة</th>
+                                <th style="padding: 0.8rem; text-align: right; border: 1px solid var(--border);">القهوة التجارية</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td style="padding: 0.8rem; border: 1px solid var(--border); font-weight: 500;">المصدر</td>
+                                <td style="padding: 0.8rem; border: 1px solid var(--border); color: #22c55e;">معروف بالكامل</td>
+                                <td style="padding: 0.8rem; border: 1px solid var(--border); color: #ef4444;">غير معروف</td>
+                            </tr>
+                            <tr style="background: var(--bg-secondary);">
+                                <td style="padding: 0.8rem; border: 1px solid var(--border); font-weight: 500;">التقييم</td>
+                                <td style="padding: 0.8rem; border: 1px solid var(--border); color: #22c55e;">+80</td>
+                                <td style="padding: 0.8rem; border: 1px solid var(--border); color: #ef4444;">أقل من 80</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 0.8rem; border: 1px solid var(--border); font-weight: 500;">المعالجة</td>
+                                <td style="padding: 0.8rem; border: 1px solid var(--border); color: #22c55e;">دقيقة ومتنوعة</td>
+                                <td style="padding: 0.8rem; border: 1px solid var(--border); color: #ef4444;">محدودة</td>
+                            </tr>
+                            <tr style="background: var(--bg-secondary);">
+                                <td style="padding: 0.8rem; border: 1px solid var(--border); font-weight: 500;">الحصاد</td>
+                                <td style="padding: 0.8rem; border: 1px solid var(--border); color: #22c55e;">يدوي</td>
+                                <td style="padding: 0.8rem; border: 1px solid var(--border); color: #ef4444;">آلي</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 0.8rem; border: 1px solid var(--border); font-weight: 500;">الإضافات</td>
+                                <td style="padding: 0.8rem; border: 1px solid var(--border); color: #22c55e;">لا توجد</td>
+                                <td style="padding: 0.8rem; border: 1px solid var(--border); color: #ef4444;">موجودة</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2024 KFB - جميع الحقوق محفوظة</p>
+        </footer>
+    </div>
+
+    <script>
+        function toggleTheme() {
+            const html = document.documentElement;
+            const currentTheme = html.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            html.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            
+            const themeToggle = document.querySelector('.theme-toggle');
+            themeToggle.textContent = newTheme === 'dark' ? '☀️' : '🌙';
+        }
+
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+        const themeToggle = document.querySelector('.theme-toggle');
+        if (themeToggle) {
+            themeToggle.textContent = savedTheme === 'dark' ? '☀️' : '🌙';
+        }
+
+        // Scroll to top functionality
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+
+        // Show/hide scroll button based on scroll position
+        const scrollButton = document.querySelector('.scroll-to-top');
+        window.addEventListener('scroll', function() {
+            if (window.pageYOffset > 300) {
+                scrollButton.classList.add('show');
+            } else {
+                scrollButton.classList.remove('show');
+            }
+        });
+    </script>
+</body>
+</html>
+

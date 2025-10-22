@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="de" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KFB - Umfassender Kaffee-Leitfaden</title>
+    <meta name="description" content="Umfassender Leitfaden über Kaffee - Geschichte, Anbau, Röstung, Zubereitungsmethoden und mehr">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg: #ffffff;
+            --text: #0b0b0b;
+            --muted: #6b6b6b;
+            --accent: #111;
+            --card: #fbfbfb;
+            --glass: rgba(0,0,0,0.04);
+            --shadow: 0 2px 20px rgba(0,0,0,0.08);
+            --radius: 12px;
+            --space: 1.5rem;
+            --max-width: 1200px;
+            --primary: #8B4513;
+            --secondary: #D2691E;
+        }
+
+        [data-theme="dark"] {
+            --bg: #0a0a0a;
+            --text: #f5f5f5;
+            --muted: #a0a0a0;
+            --accent: #e0e0e0;
+            --card: #1a1a1a;
+            --glass: rgba(255,255,255,0.04);
+            --shadow: 0 2px 20px rgba(0,0,0,0.3);
+            --primary: #CD853F;
+            --secondary: #DEB887;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            font-size: 16px;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .wrap {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: var(--space);
+            min-height: 100vh;
+        }
+
+        main {
+            min-width: 0;
+        }
+
+        header {
+            margin-bottom: 3rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid var(--glass);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .logo-link {
+            text-decoration: none;
+            display: block;
+            transition: transform 0.3s ease, filter 0.3s ease;
+        }
+
+        .logo-link:hover {
+            transform: scale(1.05);
+        }
+
+        .logo {
+            width: 80px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .logo svg {
+            filter: drop-shadow(0 4px 8px rgba(139,69,19,0.3));
+            transition: all 0.3s ease;
+        }
+
+        .logo-link:hover svg {
+            filter: drop-shadow(0 6px 12px rgba(139,69,19,0.4));
+            transform: scale(1.05);
+        }
+
+        .logo-text {
+            fill: var(--primary);
+            font-weight: 700;
+            font-family: 'Georgia', serif;
+            transition: fill 0.3s ease;
+        }
+
+        .logo-bean {
+            transition: all 0.3s ease;
+        }
+
+        .logo-link:hover .logo-bean {
+            transform: translateY(-2px);
+        }
+
+        .steam-line {
+            opacity: 0.6;
+            animation: steam 2s ease-in-out infinite;
+        }
+
+        .steam-line:nth-child(2) {
+            animation-delay: 0.3s;
+        }
+
+        .steam-line:nth-child(3) {
+            animation-delay: 0.6s;
+        }
+
+        @keyframes steam {
+            0%, 100% { 
+                opacity: 0.3;
+                transform: translateY(0) scale(1);
+            }
+            50% { 
+                opacity: 0.7;
+                transform: translateY(-3px) scale(1.05);
+            }
+        }
+
+        .coffee-bean {
+            width: 35px;
+            height: 25px;
+            background: linear-gradient(145deg, #cd7f32, #b87333, #cd7f32);
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            position: relative;
+            box-shadow: 
+                0 6px 12px rgba(0,0,0,0.4),
+                inset 0 2px 4px rgba(255,255,255,0.3),
+                inset 0 -2px 4px rgba(0,0,0,0.3);
+        }
+
+        .coffee-bean::before {
+            content: '';
+            position: absolute;
+            top: 4px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 17px;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.4), rgba(0,0,0,0.7));
+            border-radius: 2px;
+            box-shadow: inset 0 1px 2px rgba(0,0,0,0.5);
+        }
+
+        .coffee-bean::after {
+            content: '';
+            position: absolute;
+            top: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 5px;
+            height: 15px;
+            background: linear-gradient(145deg, #cd7f32, #b87333);
+            border-radius: 50%;
+            box-shadow: 
+                0 3px 6px rgba(0,0,0,0.4),
+                inset 0 1px 2px rgba(255,255,255,0.4);
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .tagline {
+            color: var(--muted);
+            font-size: 0.95rem;
+            margin-top: 0.5rem;
+        }
+
+        nav {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            background: var(--card);
+            border: 1px solid var(--glass);
+            border-radius: var(--radius);
+            font-family: 'Inter', sans-serif;
+            font-weight: 500;
+            font-size: 0.95rem;
+            color: var(--text);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn:hover {
+            background: var(--accent);
+            color: var(--bg);
+            transform: translateY(-2px);
+        }
+
+        .card {
+            background: var(--card);
+            border-radius: var(--radius);
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow);
+        }
+
+        .card h2 {
+            font-size: 2rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: var(--text);
+        }
+
+        .card h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            color: var(--text);
+        }
+
+        .card h4 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-top: 1.5rem;
+            margin-bottom: 0.75rem;
+            color: var(--text);
+        }
+
+        .card p {
+            color: var(--muted);
+            margin-bottom: 1rem;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background: var(--glass);
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .chips {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+            margin: 1.5rem 0;
+        }
+
+        .chip {
+            padding: 0.5rem 1rem;
+            background: var(--glass);
+            border-radius: 50px;
+            font-size: 0.9rem;
+            color: var(--text);
+        }
+
+        .recipe {
+            background: var(--bg);
+            padding: 1.5rem;
+            border-radius: var(--radius);
+            margin: 1rem 0;
+            border: 1px solid var(--glass);
+        }
+
+        .recipe h4 {
+            margin-top: 0;
+        }
+
+        .recipe-steps {
+            list-style: none;
+            counter-reset: step;
+            padding: 0;
+        }
+
+        .recipe-steps li {
+            counter-increment: step;
+            margin: 0.75rem 0;
+            padding-left: 2rem;
+            position: relative;
+            color: var(--muted);
+        }
+
+        .recipe-steps li::before {
+            content: counter(step);
+            position: absolute;
+            left: 0;
+            width: 24px;
+            height: 24px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .theme-toggle {
+            background: var(--card);
+            border: 1px solid var(--glass);
+            border-radius: 50px;
+            padding: 0.5rem 1rem;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: all 0.2s;
+        }
+
+        .theme-toggle:hover {
+            transform: scale(1.1);
+        }
+
+        .scroll-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px);
+        }
+
+        .scroll-to-top.show {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .scroll-to-top:hover {
+            background: var(--primary);
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+
+        .lang-switcher {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .lang-btn {
+            padding: 0.5rem 1rem;
+            background: var(--card);
+            border: 1px solid var(--glass);
+            border-radius: var(--radius);
+            font-family: 'Inter', sans-serif;
+            font-weight: 500;
+            font-size: 0.9rem;
+            color: var(--text);
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+        }
+
+        .lang-btn:hover {
+            background: var(--accent);
+            color: var(--bg);
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+            padding: 0.75rem 1.5rem;
+            background: var(--primary);
+            color: white;
+            text-decoration: none;
+            border-radius: var(--radius);
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .back-btn:hover {
+            background: var(--secondary);
+            transform: translateY(-2px);
+        }
+
+        footer {
+            margin-top: 4rem;
+            padding: 2rem 0;
+            border-top: 1px solid var(--glass);
+            text-align: center;
+            color: var(--muted);
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+
+            .card {
+                padding: 1.5rem;
+            }
+
+            .card h2 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="wrap">
+        <main>
+            <header>
+                <div class="lang-switcher">
+                    <a href="coffee-info.html" class="lang-btn">العربية</a>
+                    <a href="coffee-info-en.html" class="lang-btn">English</a>
+                    <a href="coffee-info-de.html" class="lang-btn">Deutsch</a>
+                    <button class="theme-toggle" onclick="toggleTheme()" aria-label="Dark Mode umschalten">🌙</button>
+                </div>
+
+                <button class="scroll-to-top" onclick="scrollToTop()" title="Nach oben">
+                    ↑
+                </button>
+
+                <a href="index-de.html" class="back-btn">← Zurück zur Hauptseite</a>
+
+                <div class="brand">
+                    <a href="index-de.html" class="logo-link">
+                        <div class="logo">
+                            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Coffee Bean -->
+                            <g class="logo-bean">
+                                <ellipse cx="50" cy="55" rx="16" ry="24" fill="url(#beanGradient)"/>
+                                <!-- Characteristic Arabica S-curve -->
+                                <path d="M 50 31 Q 45 42 50 55 Q 55 68 50 79" stroke="#3d2817" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                                <!-- Highlight -->
+                                <ellipse cx="42" cy="42" rx="4" ry="8" fill="rgba(255,255,255,0.2)" transform="rotate(-15 42 42)"/>
+                            </g>
+                            
+                            <!-- Steam -->
+                            <g class="steam">
+                                <path class="steam-line" d="M 42 30 Q 40 25 42 20" stroke="#8B4513" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.6"/>
+                                <path class="steam-line" d="M 50 28 Q 50 23 50 18" stroke="#8B4513" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.6"/>
+                                <path class="steam-line" d="M 58 30 Q 60 25 58 20" stroke="#8B4513" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.6"/>
+                            </g>
+                            
+                            <!-- KFB Text -->
+                            <text x="50" y="92" text-anchor="middle" class="logo-text" font-size="18" font-weight="bold">KFB</text>
+                            
+                            <!-- Gradients -->
+                            <defs>
+                                <linearGradient id="beanGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#d4924a;stop-opacity:1" />
+                                    <stop offset="50%" style="stop-color:#8B4513;stop-opacity:1" />
+                                    <stop offset="100%" style="stop-color:#5d3a1a;stop-opacity:1" />
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                        </div>
+                    </a>
+                    <div>
+                        <h1>Umfassender Kaffee-Leitfaden</h1>
+                        <p class="tagline">Alles, was Sie über die Welt des Kaffees wissen müssen</p>
+                    </div>
+                </div>
+            </header>
+
+            <section class="card">
+                <h2>Geschichte des Kaffees</h2>
+                <p>Die Geschichte des Kaffees reicht bis ins 15. Jahrhundert und möglicherweise noch früher zurück, basierend auf zahlreichen Berichten und Legenden über seinen Ursprung. Man glaubt, dass die ursprüngliche Heimat des Kaffeebaums Äthiopien ist, wo die ersten Beweise für seine Verwendung gefunden wurden.</p>
+                
+                <p>Der Kaffee gelangte in den Jemen und von dort in den osmanischen Hof durch den Gouverneur Suleiman Pascha, dann nach Persien, Indien, in den Nahen Osten, Nordafrika und auf den Balkan, danach nach Italien und Europa und schließlich nach Südamerika.</p>
+
+                <h3>Die Entdeckung des Kaffees</h3>
+                <p>Legenden zufolge bemerkten äthiopische Ziegenhirten, dass ihre Ziegen aktiver wurden, nachdem sie rote Beeren von Kaffeesträuchern gefressen hatten. Als ein Mönch die Beeren probierte, fühlte er sich energiegeladen. Er röstete sie, woraufhin ein aromatischer Duft entstand, mahlte sie dann und mischte sie mit heißem Wasser — dies war die erste Tasse Kaffee in der Geschichte.</p>
+
+                <h3>Ursprung des Namens</h3>
+                <p>Das Wort "coffee" kam 1582 aus dem niederländischen "koffie" ins Englische, das vom osmanisch-türkischen "kahve" übernommen wurde, welches wiederum vom arabischen Wort "قَهْوَة" (qahwa) stammt. Dieses bedeutete ursprünglich "Wein" oder "was den Hunger vertreibt".</p>
+
+                <h3>Globale Verbreitung</h3>
+                <p>Von Jemen aus verbreitete sich der Kaffee nach Mekka und Medina, dann nach Kairo und Istanbul und schließlich nach Europa und Amerika. Kaffee wurde zu einem integralen Bestandteil der arabischen und islamischen Kultur und einem Symbol für Gastfreundschaft und Großzügigkeit.</p>
+            </section>
+
+            <section class="card">
+                <h2>🌱 Kaffeeanbau</h2>
+                
+                <h3>Geeignete Bedingungen</h3>
+                <div class="recipe">
+                    <h4>Licht</h4>
+                    <p>Bevorzugt keine starke direkte Sonneneinstrahlung</p>
+                </div>
+                
+                <div class="recipe">
+                    <h4>Wasser</h4>
+                    <p>Benötigt reichlich Wasser und hohe Luftfeuchtigkeit</p>
+                </div>
+                
+                <div class="recipe">
+                    <h4>Boden</h4>
+                    <p>Bevorzugt nährstoffreichen, gut durchlässigen Boden</p>
+                </div>
+                
+                <div class="recipe">
+                    <h4>Dünger</h4>
+                    <p>Leichte Düngung während des Wachstums, einmal im Winter</p>
+                </div>
+
+                <h3>Anbaumethode</h3>
+                <p>Die Samen werden in schattierten Baumschulen gepflanzt, dann werden die Setzlinge nach der Wurzelbildung auf die Felder verpflanzt. Sie benötigen 3 bis 4 Jahre, um mit der Produktion zu beginnen.</p>
+
+                <h3>☕ Der Kaffeegürtel</h3>
+                <p>Der Kaffeegürtel ist die Region zwischen dem Wendekreis des Krebses und dem Wendekreis des Steinbocks (23,5° nördlich und südlich), wo Kaffee angebaut wird, und erstreckt sich über mehr als 70 Länder.</p>
+                
+                <h4>Größte Produzenten weltweit:</h4>
+                <div class="chips">
+                    <span class="chip">🇧🇷 Brasilien</span>
+                    <span class="chip">🇻🇳 Vietnam</span>
+                    <span class="chip">🇮🇩 Indonesien</span>
+                    <span class="chip">🇨🇴 Kolumbien</span>
+                    <span class="chip">🇪🇹 Äthiopien</span>
+                    <span class="chip">🇵🇪 Peru</span>
+                    <span class="chip">🇮🇳 Indien</span>
+                    <span class="chip">🇭🇳 Honduras</span>
+                    <span class="chip">🇲🇽 Mexiko</span>
+                    <span class="chip">🇬🇹 Guatemala</span>
+                </div>
+
+                <h3>🌳 Der Kaffeebaum</h3>
+                <p>Kaffee ist immergrün, ähnelt einem Kirschbaum und produziert etwa 1 bis 2 Pfund Bohnen pro Jahr.</p>
+                
+                <h4>Die zwei Hauptsorten:</h4>
+                <div class="recipe">
+                    <h4>Arabica</h4>
+                    <p>Milder Geschmack, moderate Säure, enthält weniger Koffein</p>
+                </div>
+                
+                <div class="recipe">
+                    <h4>Robusta</h4>
+                    <p>Starker, bitterer Geschmack, reich an Koffein, wächst in niedrigeren Lagen</p>
+                </div>
+
+                <h3>🌾 Erntemethoden</h3>
+                <div class="recipe">
+                    <h4>Handpflückung</h4>
+                    <p>Auswahl nur reifer Früchte (hohe Qualität)</p>
+                </div>
+                
+                <div class="recipe">
+                    <h4>Maschinelle Ernte</h4>
+                    <p>Schneller, aber vermischt reife und unreife Früchte (geringere Qualität)</p>
+                </div>
+            </section>
+
+            <section class="card">
+                <h2>⚙️ Kaffeeverarbeitung</h2>
+                <p>Nach der Ernte werden die äußeren Schichten entfernt und die Bohnen für die Röstung vorbereitet.</p>
+                
+                <h3>Wichtigste Verarbeitungsmethoden:</h3>
+
+                <div class="recipe">
+                    <h4>Getrocknet (Natural)</h4>
+                    <p>Trocknung ganzer Früchte, süßer Geschmack und schwere Textur</p>
+                </div>
+
+                <div class="recipe">
+                    <h4>Gewaschen (Washed)</h4>
+                    <p>Entfernung des Fruchtfleisches mit Wasser, sauberer Geschmack und hohe Säure</p>
+                </div>
+
+                <div class="recipe">
+                    <h4>Honey</h4>
+                    <p>Teilweise Trocknung mit Beibehaltung von etwas Fruchtfleisch, ausgewogener Geschmack</p>
+                </div>
+            </section>
+
+            <section class="card">
+                <h2>🔥 Kaffeeröstung</h2>
+                <p>Die Röstung verändert die chemische Zusammensetzung der Bohnen und beeinflusst Geschmack und Aroma:</p>
+
+                <div class="recipe">
+                    <h4>Hell</h4>
+                    <p>Helle Farbe, fruchtiger saurer Geschmack</p>
+                </div>
+
+                <div class="recipe">
+                    <h4>Mittel</h4>
+                    <p>Ausgewogen zwischen Süße und Säure</p>
+                </div>
+
+                <div class="recipe">
+                    <h4>Dunkel</h4>
+                    <p>Dunkle Farbe, starker und bitterer Geschmack</p>
+                </div>
+            </section>
+
+            <section class="card">
+                <h2>🧠 Handbrühmethoden</h2>
+                <p>Das Handbrühen von Kaffee ist eine Kunst, die Geduld und Übung erfordert. Jede Methode verleiht einen anderen und charakteristischen Geschmack.</p>
+
+                <div class="recipe">
+                    <h4>V60</h4>
+                    <p>Moderater und ausgewogener Kaffee</p>
+                    <p><strong>Verhältnis:</strong> 1:16 (30g : 480ml) | <strong>Temperatur:</strong> 90-94°C | <strong>Zeit:</strong> 3-4 Min.</p>
+                    <ol class="recipe-steps">
+                        <li>Filter in V60 setzen und mit heißem Wasser spülen</li>
+                        <li>Gemahlenen Kaffee hinzufügen und schütteln, um ihn zu nivellieren</li>
+                        <li>Langsam von der Mitte nach außen gießen</li>
+                        <li>30 Sekunden auf den Bloom warten</li>
+                        <li>In kreisenden Bewegungen weiter gießen</li>
+                        <li>Gleichmäßige Geschwindigkeit bis zum Ende beibehalten</li>
+                    </ol>
+                </div>
+
+                <div class="recipe">
+                    <h4>Chemex</h4>
+                    <p>Leichtere Textur, sauberer Geschmack</p>
+                    <p><strong>Verhältnis:</strong> 1:15 (40g : 600ml) | <strong>Temperatur:</strong> 88-92°C | <strong>Zeit:</strong> 4-5 Min.</p>
+                    <ol class="recipe-steps">
+                        <li>Dicken Filter in die Chemex setzen</li>
+                        <li>Filter mit heißem Wasser spülen</li>
+                        <li>Gemahlenen Kaffee hinzufügen</li>
+                        <li>Langsam von der Mitte gießen</li>
+                        <li>Auf den Bloom warten, dann weiter gießen</li>
+                        <li>Regelmäßige kreisende Bewegungen verwenden</li>
+                    </ol>
+                </div>
+
+                <div class="recipe">
+                    <h4>Siphon</h4>
+                    <p>Sehr heißer Kaffee auf wissenschaftliche Weise</p>
+                    <p><strong>Verhältnis:</strong> 1:15 (30g : 450ml) | <strong>Temperatur:</strong> 92-96°C | <strong>Zeit:</strong> 2-3 Min.</p>
+                    <ol class="recipe-steps">
+                        <li>Wasser in den unteren Teil geben und auf 92°C erhitzen</li>
+                        <li>Gemahlenen Kaffee in den oberen Teil geben</li>
+                        <li>Oberen Teil in den unteren setzen und warten, bis das Wasser steigt</li>
+                        <li>Kaffee 30 Sekunden sanft umrühren</li>
+                        <li>Eine Minute ziehen lassen</li>
+                        <li>Hitze ausschalten und warten, bis der Kaffee sinkt</li>
+                    </ol>
+                </div>
+
+                <div class="recipe">
+                    <h4>Aeropress</h4>
+                    <p>Handdruck, starker Kaffee mit klarem Geschmack</p>
+                    <p><strong>Verhältnis:</strong> 1:12 (17g : 200ml) | <strong>Temperatur:</strong> 80-85°C | <strong>Zeit:</strong> 1-2 Min.</p>
+                    <ol class="recipe-steps">
+                        <li>Fein gemahlenen Kaffee hinzufügen</li>
+                        <li>Heißes Wasser gießen</li>
+                        <li>10 Sekunden umrühren</li>
+                        <li>Langsam und gleichmäßig 30 Sekunden drücken</li>
+                    </ol>
+                </div>
+
+                <div class="recipe">
+                    <h4>French Press</h4>
+                    <p>Schwere Textur mit leichtem Bodensatz</p>
+                    <p><strong>Verhältnis:</strong> 1:15 (30g : 450ml) | <strong>Temperatur:</strong> 92-96°C | <strong>Zeit:</strong> 4 Min.</p>
+                    <ol class="recipe-steps">
+                        <li>Grob gemahlenen Kaffee verwenden</li>
+                        <li>Heißes Wasser hinzufügen und Kaffee eintauchen</li>
+                        <li>4 Minuten warten vor dem Pressen</li>
+                        <li>Langsam und gleichmäßig drücken</li>
+                    </ol>
+                </div>
+
+                <div class="recipe">
+                    <h4>Espresso</h4>
+                    <p>Starkes Konzentrat mit "Crema"-Schicht oben</p>
+                    <p><strong>Verhältnis:</strong> 1:2 (18g : 36ml) | <strong>Temperatur:</strong> 90-96°C | <strong>Zeit:</strong> 25-30 Sek.</p>
+                    <ol class="recipe-steps">
+                        <li>Sehr fein gemahlenen Kaffee verwenden</li>
+                        <li>Kaffee mit 30 Pfund Kraft pressen</li>
+                        <li>25-30 Sekunden extrahieren</li>
+                        <li>Goldene Crema-Schicht erhalten</li>
+                    </ol>
+                </div>
+            </section>
+
+            <section class="card">
+                <h2>🌍 Kaffeesorten</h2>
+                <p>Die bekanntesten angebauten Sorten:</p>
+
+                <div class="recipe">
+                    <h4>Typica</h4>
+                    <p>Eine der ältesten Sorten, süßer und sauberer Geschmack</p>
+                </div>
+
+                <div class="recipe">
+                    <h4>Bourbon</h4>
+                    <p>Komplexe Süße und ausgewogene Säure</p>
+                </div>
+
+                <div class="recipe">
+                    <h4>Geisha</h4>
+                    <p>Ausgeprägte blumige und fruchtige Aromen, eine der teuersten Sorten</p>
+                </div>
+
+                <div class="recipe">
+                    <h4>Caturra</h4>
+                    <p>Mutation von Bourbon, hohe Säure</p>
+                </div>
+
+                <div class="recipe">
+                    <h4>Sidamo</h4>
+                    <p>Aus Äthiopien, Beeren- und Zitrusaromen</p>
+                </div>
+
+                <div class="recipe">
+                    <h4>Yirgacheffe</h4>
+                    <p>Aus Äthiopien, ausgeprägte blumige und Zitronenaromen</p>
+                </div>
+
+                <p style="margin-top: 1.5rem;">Diese Sorten unterscheiden sich in Höhe, Fruchtfarbe, Säure und Nuancen.</p>
+            </section>
+
+            <section class="card">
+                <h2>🫘 Kaffeelagerung</h2>
+                <p>Um den besten Geschmack aus Ihrem Kaffee herauszuholen, befolgen Sie diese wichtigen Tipps:</p>
+
+                <div class="recipe">
+                    <h4>Haltbarkeit</h4>
+                    <ul class="recipe-steps">
+                        <li>Ganze Kaffeebohnen bleiben etwa eine Woche frisch</li>
+                        <li>Gemahlener Kaffee verliert innerhalb von 24 Stunden an Geschmack</li>
+                    </ul>
+                </div>
+
+                <div class="recipe">
+                    <h4>Richtige Lagerung</h4>
+                    <ul class="recipe-steps">
+                        <li>Sauerstoff, Feuchtigkeit, Licht und Hitze vermeiden</li>
+                        <li>Kaffee in einem luftdichten Behälter aufbewahren</li>
+                        <li>Licht und Feuchtigkeit fernhalten</li>
+                        <li>Lagerung im Kühlschrank vermeiden</li>
+                    </ul>
+                </div>
+
+                <div class="recipe">
+                    <h4>Mahlen</h4>
+                    <ul class="recipe-steps">
+                        <li>Kaffee direkt vor der Verwendung mahlen</li>
+                        <li>Eine hochwertige Mühle verwenden</li>
+                        <li>Mahlgrad je nach Brühmethode anpassen</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="specialty-coffee">
+                <h2>🌟 Spezialitätenkaffee (Specialty Coffee)</h2>
+                <p>Der Begriff entstand 1974. Spezialitätenkaffee wird unter idealen Bedingungen angebaut und sorgfältig verarbeitet und von Verbänden wie der SCA mit über 80 Punkten bewertet.</p>
+                <p>Er zeichnet sich durch Transparenz bei der Herkunft, sorgfältige Ernte und Röstung sowie das Fehlen von Mängeln aus.</p>
+
+                <div class="recipe">
+                    <h4>Unterschied zum kommerziellen Kaffee</h4>
+                    <table style="width: 100%; border-collapse: collapse; margin-top: 1rem;">
+                        <thead>
+                            <tr style="background: var(--accent); color: white;">
+                                <th style="padding: 0.8rem; text-align: left; border: 1px solid var(--border);">Kriterium</th>
+                                <th style="padding: 0.8rem; text-align: left; border: 1px solid var(--border);">Spezialitätenkaffee</th>
+                                <th style="padding: 0.8rem; text-align: left; border: 1px solid var(--border);">Kommerzieller Kaffee</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td style="padding: 0.8rem; border: 1px solid var(--border); font-weight: 500;">Herkunft</td>
+                                <td style="padding: 0.8rem; border: 1px solid var(--border); color: #22c55e;">Vollständig bekannt</td>
+                                <td style="padding: 0.8rem; border: 1px solid var(--border); color: #ef4444;">Unbekannt</td>
+                            </tr>
+                            <tr style="background: var(--bg-secondary);">
+                                <td style="padding: 0.8rem; border: 1px solid var(--border); font-weight: 500;">Bewertung</td>
+                                <td style="padding: 0.8rem; border: 1px solid var(--border); color: #22c55e;">+80</td>
+                                <td style="padding: 0.8rem; border: 1px solid var(--border); color: #ef4444;">Unter 80</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 0.8rem; border: 1px solid var(--border); font-weight: 500;">Verarbeitung</td>
+                                <td style="padding: 0.8rem; border: 1px solid var(--border); color: #22c55e;">Präzise und vielfältig</td>
+                                <td style="padding: 0.8rem; border: 1px solid var(--border); color: #ef4444;">Begrenzt</td>
+                            </tr>
+                            <tr style="background: var(--bg-secondary);">
+                                <td style="padding: 0.8rem; border: 1px solid var(--border); font-weight: 500;">Ernte</td>
+                                <td style="padding: 0.8rem; border: 1px solid var(--border); color: #22c55e;">Manuell</td>
+                                <td style="padding: 0.8rem; border: 1px solid var(--border); color: #ef4444;">Maschinell</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 0.8rem; border: 1px solid var(--border); font-weight: 500;">Zusätze</td>
+                                <td style="padding: 0.8rem; border: 1px solid var(--border); color: #22c55e;">Keine</td>
+                                <td style="padding: 0.8rem; border: 1px solid var(--border); color: #ef4444;">Vorhanden</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2024 KFB - Alle Rechte vorbehalten</p>
+        </footer>
+    </div>
+
+    <script>
+        function toggleTheme() {
+            const html = document.documentElement;
+            const currentTheme = html.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            html.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            
+            const themeToggle = document.querySelector('.theme-toggle');
+            themeToggle.textContent = newTheme === 'dark' ? '☀️' : '🌙';
+        }
+
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+        const themeToggle = document.querySelector('.theme-toggle');
+        if (themeToggle) {
+            themeToggle.textContent = savedTheme === 'dark' ? '☀️' : '🌙';
+        }
+
+        // Scroll to top functionality
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+
+        // Show/hide scroll button based on scroll position
+        const scrollButton = document.querySelector('.scroll-to-top');
+        window.addEventListener('scroll', function() {
+            if (window.pageYOffset > 300) {
+                scrollButton.classList.add('show');
+            } else {
+                scrollButton.classList.remove('show');
+            }
+        });
+    </script>
+</body>
+</html>
+
